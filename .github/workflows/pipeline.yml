@@ -1,0 +1,12 @@
+name: Mike Release Pipeline
+
+on:
+  push: {}
+
+jobs:
+  release-pipeline:
+    name: Release Piepline
+    runs-on: windows-latest
+    steps:
+      - name: Hello Pipeline
+        run: echo "Hello Piepline"
