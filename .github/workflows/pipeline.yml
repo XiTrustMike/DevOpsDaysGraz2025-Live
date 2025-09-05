@@ -8,5 +8,10 @@ jobs:
     name: Release Piepline
     runs-on: windows-latest
     steps:
-      - name: Hello Pipeline
-        run: echo "Hello Piepline"
+      - uses: actions/checkout@v4
+      - name: Set up .NET tools
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Run the unit tests
+        run: dotnet test .\src\DevOpsDaysTasks.Core.Tests
